@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shift + Side Hustle Calendar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>Shift Planner (Kenya Time)</h1>
+        <div class="clock-wrap">
+          <span class="label">Current EAT:</span>
+          <span id="eatClock">--:--:--</span>
+        </div>
+      </header>
+
+      <section class="controls">
+        <button id="prevMonth" aria-label="Previous month">◀</button>
+        <h2 id="monthLabel">Month Year</h2>
+        <button id="nextMonth" aria-label="Next month">▶</button>
+      </section>
+
+      <section class="stats">
+        <article>
+          <h3>Premium Shift</h3>
+          <p>Daily: 10:00 PM → 6:00 AM (EAT)</p>
+        </article>
+        <article>
+          <h3>Side Hustle</h3>
+          <p>$0.30 / episode · 20 minutes / episode</p>
+          <p id="episodesTarget">Target for $5/day: -- episodes (~-- mins)</p>
+          <p>Weekend only</p>
+        </article>
+      </section>
+
+      <section class="calendar" aria-live="polite">
+        <div class="weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendarGrid" class="grid"></div>
+      </section>
+
+      <section class="alarm-controls">
+        <button id="enableAlarms">Enable Shift Alarms</button>
+        <p id="alarmStatus">Alarms are off</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
