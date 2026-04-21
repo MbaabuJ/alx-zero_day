@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #1b1f2a;
+  --accent: #1a73e8;
+  --premium: #e8f0fe;
+  --side: #e6f4ea;
+  --muted: #687083;
+  --border: #dbe1ea;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.app {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 16px;
+}
+.topbar, .controls, .stats, .alarm-controls {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.topbar, .controls { display: flex; justify-content: space-between; align-items: center; }
+.clock-wrap { color: var(--muted); }
+#eatClock { color: var(--accent); font-weight: 700; margin-left: 6px; }
+.controls { margin-top: 12px; }
+.controls button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.stats {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.stats article {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+.calendar {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.weekdays, .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.weekdays {
+  background: #f0f3f9;
+  font-weight: 600;
+  color: var(--muted);
+}
+.weekdays span { padding: 10px; text-align: center; border-bottom: 1px solid var(--border); }
+.day {
+  min-height: 110px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+}
+.day:nth-child(7n) { border-right: none; }
+.day.empty { background: #fafbfe; }
+.date { font-weight: 700; }
+.tag {
+  margin-top: 6px;
+  display: block;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.tag.premium { background: var(--premium); color: #174ea6; }
+.tag.side { background: var(--side); color: #137333; }
+.alarm-controls { margin-top: 12px; display: flex; gap: 12px; align-items: center; }
+.alarm-controls button {
+  background: #188038;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .day { min-height: 95px; }
+  .tag { font-size: 11px; }
+}
